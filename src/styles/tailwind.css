@@ -1,0 +1,161 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
+
+:root {
+  --moss: #2D5A3D;
+  --moss-light: #3D7A52;
+  --moss-dark: #1E3D29;
+  --fern: #87A878;
+  --fern-light: #A8C49A;
+  --fern-dark: #5E7A52;
+  --amber: #D4A574;
+  --amber-light: #E4C9A8;
+  --amber-dark: #B88B5A;
+  --stone: #1A1F1C;
+  --stone-light: #2F3632;
+  --stone-mid: #4A524D;
+  --mist: #F7F9F7;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--mist);
+  color: var(--stone);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-display {
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+/* Noise texture overlay */
+.noise-overlay {
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 100;
+  mix-blend-mode: multiply;
+  opacity: 0.6;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--mist); }
+::-webkit-scrollbar-thumb { background: var(--fern); border-radius: 8px; }
+::-webkit-scrollbar-thumb:hover { background: var(--moss); }
+
+/* Reveal animations */
+.reveal-up {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Arch image shape */
+.mask-arch {
+  border-radius: 160px 160px 8px 8px;
+}
+
+/* Glass panel */
+.glass-panel {
+  background: rgba(247, 249, 247, 0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(135, 168, 120, 0.15);
+}
+
+/* Marquee */
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 40s linear infinite;
+}
+.animate-marquee:hover { animation-play-state: paused; }
+
+/* Spin slow */
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.animate-spin-slow { animation: spin-slow 20s linear infinite; }
+
+/* Fade up keyframe */
+@keyframes fadeUp {
+  0% { opacity: 0; transform: translateY(24px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-up { animation: fadeUp 1s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+.delay-100 { animation-delay: 100ms; }
+.delay-200 { animation-delay: 200ms; }
+.delay-300 { animation-delay: 300ms; }
+.delay-400 { animation-delay: 400ms; }
+
+/* Pulse dot */
+@keyframes pulse {
+  50% { opacity: 0.4; }
+}
+.animate-pulse { animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+
+/* Button shimmer */
+.btn-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+.btn-shimmer::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(255,255,255,0.15);
+  transform: translateX(-100%) skewX(-12deg);
+  transition: transform 0.5s ease;
+}
+.btn-shimmer:hover::before {
+  transform: translateX(100%) skewX(-12deg);
+}
+
+/* Horizontal scroll no scrollbar */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* FAQ accordion sweep */
+details[open] summary ~ * {
+  animation: sweep 0.35s ease-in-out;
+}
+@keyframes sweep {
+  0% { opacity: 0; transform: translateY(-6px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+details > summary { list-style: none; }
+details > summary::-webkit-details-marker { display: none; }
+
+/* Selection */
+::selection {
+  background: var(--fern-light);
+  color: var(--stone);
+}
+
+/* Gradient text */
+.gradient-text-amber {
+  background: linear-gradient(135deg, var(--amber) 0%, var(--moss-light) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Input focus */
+input:focus, textarea:focus {
+  outline: none;
+  border-color: var(--fern) !important;
+}
